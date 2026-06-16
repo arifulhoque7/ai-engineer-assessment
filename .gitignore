@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# node
+node_modules/
+**/node_modules/
+npm-debug.log*
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# build / db / data
+.next/
+dist/
+build/
+*.db
+dev.db
+chroma/
+**/chroma_db/
+
+# generated outputs / logs
+published.log
+**/outputs/*.png
+*.log
+
+# os
+.DS_Store
+
+# local-only guides (not for the public repo)
+DEMO-GUIDE.md
+DEMO-GUIDE-bn.md
+**/RUNBOOK.md
+
+# generated compositor cards
+**/compositor/cards/
+**/cards/*.png
