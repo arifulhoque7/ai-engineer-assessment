@@ -1,0 +1,16 @@
+{
+  "name": "mock-endpoints",
+  "version": "1.0.0",
+  "description": "Mock Facebook/Instagram publish endpoints with persistent log",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

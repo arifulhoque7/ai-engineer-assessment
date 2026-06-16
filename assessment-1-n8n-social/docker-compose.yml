@@ -1,0 +1,24 @@
+services:
+  compositor:
+    build:
+      context: .
+      dockerfile: compositor/Dockerfile
+    image: assessment1-compositor
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+    restart: unless-stopped
+
+  mock-endpoints:
+    build:
+      context: ./mock-endpoints
+      dockerfile: Dockerfile
+    image: assessment1-mock-endpoints
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+    volumes:
+      - ./mock-endpoints/published.log:/app/published.log
+    restart: unless-stopped

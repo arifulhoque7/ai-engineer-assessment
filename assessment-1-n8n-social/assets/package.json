@@ -1,0 +1,16 @@
+{
+  "name": "assets-logo-generator",
+  "version": "1.0.0",
+  "description": "Generates the static brand logo.png used by the compositor",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node make-logo.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
