@@ -1,0 +1,42 @@
+# Local OCR + RAG stack.
+#
+#   docker compose up --build                 # app only (extractive / Gemini answers)
+#   docker compose --profile ollama up --build # also start a local Ollama LLM
+#
+# Set GEMINI_API_KEY in the environment (or a .env file) to enable Gemini
+# answer generation; otherwise the app falls back to Ollama (if the `ollama`
+# profile is up) or to an extractive answer.
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Pluggable generation backends (all optional):
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # When the ollama profile is enabled, point the app at the service:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
+      # OCR backend: "tesseract" (default) or "surya"
+      OCR_BACKEND: ${OCR_BACKEND:-tesseract}
+      CHROMA_DIR: /data/chroma
+      HF_HOME: /data/hf
+    volumes:
+      - rag_data:/data
+    restart: unless-stopped
+
+  # Optional local LLM for answer generation. Gated behind the "ollama" profile
+  # so it is NOT started by default. Enable with: --profile ollama
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  rag_data:
+  ollama_data:

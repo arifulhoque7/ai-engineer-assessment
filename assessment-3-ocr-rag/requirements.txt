@@ -1,0 +1,26 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- OCR ---
+pytesseract==0.3.13          # Python wrapper around the tesseract binary (lang=ben+eng)
+pdf2image==1.17.0            # Rasterize PDF pages to PIL images (needs poppler-utils)
+pillow==11.1.0               # Image IO + render sample images
+
+# --- Vector store ---
+chromadb==0.6.3              # Persistent local vector DB with metadata `where` filtering
+
+# --- Embeddings ---
+sentence-transformers==3.3.1 # Loads BAAI/bge-m3 (multilingual, 1024-dim) locally
+torch==2.5.1                 # Backend for sentence-transformers / bge-m3
+
+# --- Optional answer generation ---
+google-generativeai==0.8.3   # Optional: Gemini answer-gen when GEMINI_API_KEY is set.
+                             # If unset, RAG falls back to Ollama (if running) or an
+                             # extractive answer (concatenated top chunks). No commercial
+                             # OCR API is used anywhere in this project.
+
+# --- Optional: Surya OCR (harder Bangla script) ---
+# Not pinned/installed by default because it pulls a large torch/transformers stack.
+# Enable the Surya path with OCR_BACKEND=surya and:  pip install surya-ocr==0.6.13
