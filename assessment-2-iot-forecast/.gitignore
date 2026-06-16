@@ -1,0 +1,3 @@
+.venv/
+outputs/*.png
+__pycache__/

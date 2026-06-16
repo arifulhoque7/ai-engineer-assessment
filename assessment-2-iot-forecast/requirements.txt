@@ -1,0 +1,12 @@
+# Core data + ML stack (pinned to reasonable, compatible versions for Python 3.11)
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+matplotlib==3.9.2
+statsmodels==0.14.2
+xgboost==2.1.1
+
+# Optional / heavy: only needed for the LSTM model.
+# If TensorFlow install is too slow or unavailable, the pipeline still runs the
+# XGBoost path fully. Install explicitly with: pip install tensorflow
+tensorflow==2.16.2
