@@ -10,8 +10,8 @@ const env = Object.fromEntries(
     .map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; })
 );
 const { GEMINI_API_KEY, SLACK_WEBHOOK_URL } = env;
-const COMPOSITOR = "http://localhost:4001";
-const MOCK = "http://localhost:4002";
+const COMPOSITOR = "http://localhost:49101";
+const MOCK = "http://localhost:49102";
 const topic = process.argv[2] || "Smart Irrigation Saves Water";
 const scheduledAt = "2026-06-20T10:00";
 
@@ -68,9 +68,9 @@ ${corrective}`;
       { type: "section", text: { type: "mrkdwn", text: body } },
       { type: "image", image_url: card.url, alt_text: "branded post card" },
       { type: "actions", elements: [
-        { type: "button", text: { type: "plain_text", text: "Approve" }, style: "primary", url: "http://localhost:5678/?decision=approve" },
-        { type: "button", text: { type: "plain_text", text: "Edit" }, url: "http://localhost:5678/?decision=edit" },
-        { type: "button", text: { type: "plain_text", text: "Reject" }, style: "danger", url: "http://localhost:5678/?decision=reject" } ] } ] }) });
+        { type: "button", text: { type: "plain_text", text: "Approve" }, style: "primary", url: "http://localhost:49678/?decision=approve" },
+        { type: "button", text: { type: "plain_text", text: "Edit" }, url: "http://localhost:49678/?decision=edit" },
+        { type: "button", text: { type: "plain_text", text: "Reject" }, style: "danger", url: "http://localhost:49678/?decision=reject" } ] } ] }) });
   console.log("[step 4] slack:", await slack.text());
 
   // 5. Simulate approval -> publish to mock FB + IG

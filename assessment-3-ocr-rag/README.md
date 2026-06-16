@@ -32,7 +32,7 @@ cd assessment-3-ocr-rag
 # Optional: enable Gemini answer generation
 export GEMINI_API_KEY=...          # leave unset to use the extractive fallback
 
-docker compose up --build          # app on http://localhost:8000
+docker compose up --build          # app on http://localhost:49800
 
 # Optional local LLM instead of Gemini:
 #   docker compose --profile ollama up --build
@@ -64,7 +64,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # bge-m3/torch are large (first run downloads the model)
 
 python samples/make_sample.py            # generates samples/sample_invoice.png
-uvicorn app.main:app --reload            # http://localhost:8000
+uvicorn app.main:app --reload            # http://localhost:49800
 ```
 
 ### What you must install / supply
@@ -84,7 +84,7 @@ uvicorn app.main:app --reload            # http://localhost:8000
 ### Ingest (with metadata)
 
 ```bash
-curl -s -X POST http://localhost:8000/ingest \
+curl -s -X POST http://localhost:49800/ingest \
   -F "file=@samples/sample_invoice.png" \
   -F "date=2026-06-16" \
   -F "doc_type=invoice" \
@@ -97,7 +97,7 @@ processing `logs` (also streamed to stdout so a demo shows local processing).
 ### Search (hybrid retrieval with a metadata filter)
 
 ```bash
-curl -s -X POST http://localhost:8000/search \
+curl -s -X POST http://localhost:49800/search \
   -H "Content-Type: application/json" \
   -d '{
         "query": "মোট পরিমাণ কত?",
@@ -115,7 +115,7 @@ text, metadata, and cosine `score`.
 ### List documents
 
 ```bash
-curl -s http://localhost:8000/docs | jq          # GET /docs (also /documents)
+curl -s http://localhost:49800/docs | jq          # GET /docs (also /documents)
 ```
 
 > Note: interactive Swagger UI is served at **`/swagger`** because `/docs` is

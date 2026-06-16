@@ -11,7 +11,7 @@ services:
   app:
     build: .
     ports:
-      - "8000:8000"
+      - "49800:49800"
     environment:
       # Pluggable generation backends (all optional):
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

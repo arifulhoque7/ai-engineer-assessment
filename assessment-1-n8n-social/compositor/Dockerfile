@@ -12,5 +12,5 @@ COPY compositor/server.js ./
 # server.js resolves the logo at ../assets/logo.png, so place assets one level up.
 COPY assets /assets
 
-EXPOSE 4001
+EXPOSE 49101
 CMD ["node", "server.js"]

@@ -27,7 +27,7 @@ publishes to mock **Facebook** + **Instagram** endpoints on approval.
 ```
 assessment-1-n8n-social/
 ├── workflow.json              # importable n8n workflow export
-├── docker-compose.yml         # compositor (4001) + mock-endpoints (4002)
+├── docker-compose.yml         # compositor (49101) + mock-endpoints (49102)
 ├── .env.example               # GEMINI_API_KEY / OPENAI_API_KEY / SLACK_WEBHOOK_URL
 ├── assets/
 │   ├── make-logo.js           # generates the brand logo programmatically
@@ -55,8 +55,8 @@ cd assessment-1-n8n-social
 # logo.png must exist before building the compositor image:
 cd assets && npm install && node make-logo.js && cd ..
 docker compose up --build
-# compositor      -> http://localhost:4001
-# mock-endpoints  -> http://localhost:4002
+# compositor      -> http://localhost:49101
+# mock-endpoints  -> http://localhost:49102
 ```
 
 ### Option B — run each service with Node directly
@@ -66,10 +66,10 @@ docker compose up --build
 cd assets && npm install && node make-logo.js && cd ..
 
 # 2. compositor service
-cd compositor && npm install && PORT=4001 node server.js   # in its own terminal
+cd compositor && npm install && PORT=49101 node server.js   # in its own terminal
 
 # 3. mock publish endpoints
-cd mock-endpoints && npm install && PORT=4002 node server.js  # in its own terminal
+cd mock-endpoints && npm install && PORT=49102 node server.js  # in its own terminal
 ```
 
 ### Env vars
@@ -96,13 +96,13 @@ free Cloudflare quick tunnel (no account needed):
 
 ```bash
 brew install cloudflared                          # one time
-cloudflared tunnel --url http://localhost:4001     # prints https://<name>.trycloudflare.com
+cloudflared tunnel --url http://localhost:49101     # prints https://<name>.trycloudflare.com
 ```
 
 Put that origin in `.env` as `PUBLIC_BASE_URL`, then start the compositor with it:
 
 ```bash
-PUBLIC_BASE_URL=https://<name>.trycloudflare.com PORT=4001 node compositor/server.js
+PUBLIC_BASE_URL=https://<name>.trycloudflare.com PORT=49101 node compositor/server.js
 ```
 
 Now `/render` returns `{ url: "https://<name>.trycloudflare.com/cards/<id>.png", data: "<base64>" }`,
@@ -110,9 +110,9 @@ and the Slack `image_url` resolves to a publicly fetchable card.
 
 > **Remote approval:** the Approve/Edit/Reject buttons link to
 > `{{ $execution.resumeUrl }}` which n8n generates from its own host. With
-> default local n8n that is `http://localhost:5678/...` — clickable only on the
+> default local n8n that is `http://localhost:49678/...` — clickable only on the
 > same machine. To approve from another device, expose n8n too
-> (`cloudflared tunnel --url http://localhost:5678`) and set n8n's
+> (`cloudflared tunnel --url http://localhost:49678`) and set n8n's
 > `WEBHOOK_URL=https://<n8n-tunnel>` so `resumeUrl` is built as a public URL.
 
 ### Import the workflow into n8n
@@ -123,26 +123,26 @@ and the Slack `image_url` resolves to a publicly fetchable card.
    `{{$env.SLACK_WEBHOOK_URL}}` resolve. With Docker n8n, pass them via
    `-e GEMINI_API_KEY=... -e SLACK_WEBHOOK_URL=...`; with `npx n8n`, export them
    in the shell first.
-4. Make sure n8n can reach `http://localhost:4001` and `http://localhost:4002`
-   (if n8n itself runs in Docker, use `http://host.docker.internal:4001` etc.).
+4. Make sure n8n can reach `http://localhost:49101` and `http://localhost:49102`
+   (if n8n itself runs in Docker, use `http://host.docker.internal:49101` etc.).
 5. Activate the workflow and open the Form Trigger URL to submit a topic.
 
 ### Quick smoke test (no n8n needed)
 
 ```bash
 # card as PNG
-curl -X POST http://localhost:4001/render \
+curl -X POST http://localhost:49101/render \
   -H 'Content-Type: application/json' \
   -d '{"title":"Launching Our New Eco-Friendly Packaging","body":"..."}' \
   -o card.png
 
 # card as base64 JSON
-curl -X POST "http://localhost:4001/render?format=base64" \
+curl -X POST "http://localhost:49101/render?format=base64" \
   -H 'Content-Type: application/json' -d '{"title":"Hello"}'
 
 # mock publish
-curl -X POST http://localhost:4002/facebook/publish -H 'Content-Type: application/json' -d '{"topic":"x"}'
-curl -X POST http://localhost:4002/instagram/publish -H 'Content-Type: application/json' -d '{"topic":"x"}'
+curl -X POST http://localhost:49102/facebook/publish -H 'Content-Type: application/json' -d '{"topic":"x"}'
+curl -X POST http://localhost:49102/instagram/publish -H 'Content-Type: application/json' -d '{"topic":"x"}'
 ```
 
 ---
@@ -241,13 +241,13 @@ the identical top-right spot and the title occupies the same lower-middle band
 every time — only the wrapped text changes.
 
 ```bash
-curl -X POST http://localhost:4001/render -H 'Content-Type: application/json' \
+curl -X POST http://localhost:49101/render -H 'Content-Type: application/json' \
   -d '{"title":"Launching Our New Eco-Friendly Packaging This Summer","body":"..."}' -o demo1.png
 
-curl -X POST http://localhost:4001/render -H 'Content-Type: application/json' \
+curl -X POST http://localhost:49101/render -H 'Content-Type: application/json' \
   -d '{"title":"5 Productivity Hacks for Remote Teams","body":"..."}' -o demo2.png
 
-curl -X POST http://localhost:4001/render -H 'Content-Type: application/json' \
+curl -X POST http://localhost:49101/render -H 'Content-Type: application/json' \
   -d '{"title":"Behind the Scenes: How We Roast Our Single-Origin Coffee","body":"..."}' -o demo3.png
 ```
 

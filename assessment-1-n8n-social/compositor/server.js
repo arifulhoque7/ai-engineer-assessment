@@ -14,7 +14,7 @@ const LOGO_PATH = path.resolve(__dirname, "..", "assets", "logo.png");
 // (whose servers fetch image_url over the public internet) can display them.
 // Set PUBLIC_BASE_URL to a tunnel origin (cloudflared/ngrok) for live Slack demos.
 const CARDS_DIR = path.resolve(__dirname, "cards");
-const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || "http://localhost:4001").replace(/\/$/, "");
+const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || "http://localhost:49101").replace(/\/$/, "");
 fs.mkdirSync(CARDS_DIR, { recursive: true });
 
 const app = express();
@@ -179,7 +179,7 @@ app.post("/render", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 4001;
+const PORT = process.env.PORT || 49101;
 app.listen(PORT, () => {
   console.log(`compositor listening on :${PORT} (logo: ${LOGO_PATH})`);
 });

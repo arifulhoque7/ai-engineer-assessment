@@ -37,7 +37,7 @@ app.get("/health", (_req, res) => res.json({ ok: true }));
 app.post("/facebook/publish", publishHandler("facebook"));
 app.post("/instagram/publish", publishHandler("instagram"));
 
-const PORT = process.env.PORT || 4002;
+const PORT = process.env.PORT || 49102;
 app.listen(PORT, () => {
   console.log(`mock-endpoints listening on :${PORT} (log: ${LOG_PATH})`);
 });

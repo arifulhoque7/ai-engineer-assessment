@@ -32,6 +32,6 @@ ENV CHROMA_DIR=/data/chroma \
 RUN mkdir -p /data/chroma /data/hf
 VOLUME ["/data"]
 
-EXPOSE 8000
+EXPOSE 49800
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "49800"]

@@ -36,6 +36,7 @@ published.log
 # local-only guides (not for the public repo)
 DEMO-GUIDE.md
 DEMO-GUIDE-bn.md
+COMMANDS.md
 **/RUNBOOK.md
 
 # generated compositor cards

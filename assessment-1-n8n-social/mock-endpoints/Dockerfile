@@ -7,5 +7,5 @@ RUN npm install --omit=dev
 
 COPY server.js ./
 
-EXPOSE 4002
+EXPOSE 49102
 CMD ["node", "server.js"]

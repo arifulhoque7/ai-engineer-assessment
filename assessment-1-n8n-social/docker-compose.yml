@@ -5,9 +5,9 @@ services:
       dockerfile: compositor/Dockerfile
     image: assessment1-compositor
     ports:
-      - "4001:4001"
+      - "49101:49101"
     environment:
-      - PORT=4001
+      - PORT=49101
     restart: unless-stopped
 
   mock-endpoints:
@@ -16,9 +16,9 @@ services:
       dockerfile: Dockerfile
     image: assessment1-mock-endpoints
     ports:
-      - "4002:4002"
+      - "49102:49102"
     environment:
-      - PORT=4002
+      - PORT=49102
     volumes:
       - ./mock-endpoints/published.log:/app/published.log
     restart: unless-stopped
